@@ -145,12 +145,6 @@ adb devices
   syncAllSongsWithArtists();
   ```
 
----
 
-## 🧑‍💻 Tác giả
 
-**Nahn**
-📧 <nhanteo258@gmail.com>
-
----
 
