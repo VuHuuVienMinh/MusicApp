@@ -107,13 +107,11 @@ const SettingsScreen = () => {
           ABOUT
         </Text>
 
-        <SettingItem title="Version" subtitle="1.0.0" />
-
-        <SettingItem title="Developer" subtitle="SangNhanThe Team" />
+        <SettingItem title="Version" subtitle="3.0.0" />
 
         <View style={styles.footer}>
           <Text style={[styles.footerText, { color: colors.textSecondary }]}>
-            Made with love
+            Made by 4 cây nến
           </Text>
         </View>
       </ScrollView>

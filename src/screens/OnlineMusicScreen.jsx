@@ -21,7 +21,7 @@ import MiniPlayer from '../components/MiniPlayer';
 const DEEZER_API = 'https://api.deezer.com';
 
 const OnlineMusicScreen = () => {
-  const { colors, playOnlineSong } = useApp();
+  const { colors, layout,playOnlineSong } = useApp();
   const [songs, setSongs] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
@@ -107,19 +107,40 @@ const OnlineMusicScreen = () => {
     }
   };
 
-  const renderSongItem = ({ item }) => (
+  const renderSongItem = ({ item }) => {
+  const cover = item.album?.cover_medium || item.album?.cover;
+
+  if (layout === 'grid') {
+    return (
+      <TouchableOpacity
+        style={[styles.gridItem, { backgroundColor: colors.surface }]}
+        onPress={() => handleSongPress(item)}
+        activeOpacity={0.7}
+      >
+        <Image source={{ uri: cover }} style={styles.gridCover} />
+        <Text
+          style={[styles.gridTitle, { color: colors.textPrimary }]}
+          numberOfLines={2}
+        >
+          {item.title}
+        </Text>
+        <Text
+          style={[styles.gridArtist, { color: colors.textSecondary }]}
+          numberOfLines={1}
+        >
+          {item.artist?.name}
+        </Text>
+      </TouchableOpacity>
+    );
+  }
+
+  return (
     <TouchableOpacity
       style={[styles.songItem, { borderBottomColor: colors.border }]}
       onPress={() => handleSongPress(item)}
       activeOpacity={0.7}
     >
-      {/* Album Cover */}
-      <Image
-        source={{ uri: item.album?.cover_medium || item.album?.cover }}
-        style={styles.cover}
-      />
-
-      {/* Song Info */}
+      <Image source={{ uri: cover }} style={styles.cover} />
       <View style={styles.songInfo}>
         <Text
           style={[styles.title, { color: colors.textPrimary }]}
@@ -134,16 +155,13 @@ const OnlineMusicScreen = () => {
           {item.artist?.name}
         </Text>
       </View>
-
-      {/* Duration */}
       <Text style={[styles.duration, { color: colors.textSecondary }]}>
         {formatDuration(item.duration)}
       </Text>
-
-      {/* Play Icon */}
       <Icon name="play-circle" size={24} color={colors.primary} />
     </TouchableOpacity>
   );
+};
 
   const formatDuration = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -221,13 +239,19 @@ const OnlineMusicScreen = () => {
 
       {/* Song List */}
       <FlatList
-        data={songs}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={renderSongItem}
-        ListHeaderComponent={renderHeader}
-        ListEmptyComponent={!loading && songs.length === 0 ? renderEmptyState : null}
-        contentContainerStyle={styles.listContent}
-      />
+  data={songs}
+  keyExtractor={(item) => String(item.id)}
+  renderItem={renderSongItem}
+  ListHeaderComponent={renderHeader()}
+  ListEmptyComponent={!loading && songs.length === 0 ? renderEmptyState : null}
+  contentContainerStyle={[
+    styles.listContent,
+    layout === 'grid' && styles.gridContent,
+  ]}
+  numColumns={layout === 'grid' ? 2 : 1}
+  columnWrapperStyle={layout === 'grid' ? styles.gridRow : undefined}
+  key={layout}
+  />
 
       <MiniPlayer />
     </SafeAreaView>
@@ -343,6 +367,32 @@ const styles = StyleSheet.create({
     marginTop: 8,
     textAlign: 'center',
   },
+  gridContent: {
+  paddingHorizontal: 16,
+},
+gridRow: {
+  justifyContent: 'space-between',
+},
+gridItem: {
+  width: '48%',
+  marginBottom: 16,
+  borderRadius: 8,
+  padding: 12,
+},
+gridCover: {
+  width: '100%',
+  aspectRatio: 1,
+  borderRadius: 8,
+  marginBottom: 8,
+},
+gridTitle: {
+  fontSize: 14,
+  fontWeight: '600',
+  marginBottom: 4,
+},
+gridArtist: {
+  fontSize: 12,
+},
 });
 
 export default OnlineMusicScreen;

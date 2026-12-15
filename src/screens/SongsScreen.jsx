@@ -446,7 +446,7 @@ const SongsScreen = () => {
               onLongPress={() => handleLongPress(item)}
             />
           )}
-          ListHeaderComponent={renderHeader}
+          ListHeaderComponent={renderHeader()}
           contentContainerStyle={[
             styles.listContent,
             layout === 'grid' && styles.gridContent,
