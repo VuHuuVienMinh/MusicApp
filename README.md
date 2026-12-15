@@ -1,4 +1,3 @@
-
 ---
 
 ```markdown
@@ -25,7 +24,7 @@ src/
 ├── screens/           # Các màn hình chính (SongsScreen, ArtistsScreen, GenresScreen, ...)
 └── utils/             # Các hàm tiện ích
 
-````
+```
 
 ---
 
@@ -44,7 +43,7 @@ https://developer.android.com/studio
 
 # Cài đặt react-native-cli
 npm install -g react-native-cli
-````
+```
 
 Kiểm tra cài đặt:
 
@@ -93,14 +92,14 @@ npx react-native run-ios
 
 ## 🎧 Các chức năng chính
 
-| Tính năng                     | Mô tả                                                                   |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| 🔍 **Scan Music**             | Tự động quét thư mục nhạc trên thiết bị và thêm vào DB                  |
+| Tính năng                  | Mô tả                                                                   |
+| -------------------------- | ----------------------------------------------------------------------- |
+| 🔍 **Scan Music**          | Tự động quét thư mục nhạc trên thiết bị và thêm vào DB                  |
 | 👨‍🎤 **Auto Create Artists** | Tự động tạo nghệ sĩ từ `artist_name_string` (vd: "Drake feat. Rihanna") |
-| 🎶 **Playlists**              | Tạo, sửa, xoá playlist                                                  |
-| 🕒 **Play History**           | Lưu lại lịch sử phát nhạc                                               |
-| ⚙️ **Settings**               | Cho phép đồng bộ lại nghệ sĩ thủ công, hoặc reset dữ liệu               |
-| 🔈 **Mini Player**            | Hiển thị bài hát đang phát ở dưới cùng màn hình                         |
+| 🎶 **Playlists**           | Tạo, sửa, xoá playlist                                                  |
+| 🕒 **Play History**        | Lưu lại lịch sử phát nhạc                                               |
+| ⚙️ **Settings**            | Cho phép đồng bộ lại nghệ sĩ thủ công, hoặc reset dữ liệu               |
+| 🔈 **Mini Player**         | Hiển thị bài hát đang phát ở dưới cùng màn hình                         |
 
 ---
 
@@ -133,12 +132,12 @@ adb devices
 
 ## ⚡ Ghi chú phát triển
 
-* Khi thêm hoặc cập nhật `artist_name_string` cho bài hát, hệ thống sẽ tự:
+- Khi thêm hoặc cập nhật `artist_name_string` cho bài hát, hệ thống sẽ tự:
 
-  * Tạo các nghệ sĩ mới nếu chưa tồn tại.
-  * Liên kết song ↔ artist trong database.
+  - Tạo các nghệ sĩ mới nếu chưa tồn tại.
+  - Liên kết song ↔ artist trong database.
 
-* Bạn có thể gọi hàm sync thủ công:
+- Bạn có thể gọi hàm sync thủ công:
 
   ```js
   import { syncAllSongsWithArtists } from '../database/autoCreateArtists';
@@ -147,10 +146,4 @@ adb devices
 
 ---
 
-## 🧑‍💻 Tác giả
-
-**Nahn**
-📧 <nhanteo258@gmail.com>
-
 ---
-
