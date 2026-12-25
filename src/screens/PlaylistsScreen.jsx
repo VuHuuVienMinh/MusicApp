@@ -59,8 +59,8 @@ const PlaylistsScreen = () => {
     setShowCreateModal(true);
   };
 
-  const handleCreateSubmit = text => {
-    const id = createPlaylist(text);
+    const handleCreateSubmit = (text, imageUri) => {
+    const id = createPlaylist(text, imageUri || '');
     if (id) {
       Alert.alert('Success', `Playlist "${text}" created!`);
       loadPlaylists();
@@ -79,14 +79,10 @@ const PlaylistsScreen = () => {
     setShowEditModal(true);
   };
 
-  const handleEditSubmit = text => {
+    const handleEditSubmit = (text, imageUri) => {
     if (editingPlaylist) {
-      updatePlaylist(
-        editingPlaylist.id,
-        text,
-        editingPlaylist.cover_image_path,
-      );
-      Alert.alert('Success', 'Playlist renamed!');
+      updatePlaylist(editingPlaylist.id, text, imageUri || '');
+      Alert.alert('Success', 'Playlist updated!');
       loadPlaylists();
     }
     setShowEditModal(false);

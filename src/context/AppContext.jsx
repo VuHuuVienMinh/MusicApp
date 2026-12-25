@@ -315,6 +315,17 @@ const playOnlineSong = (song) => {
       console.error('Error playing shuffled:', error);
     }
   };
+    // Phat bai theo vi tri trong hang doi
+  const playSongFromQueue = index => {
+    if (index < 0 || index >= queue.length) return;
+    playSong(queue[index], queue);
+  };
+
+  // Xoa hang doi, giu lai bai dang phat
+  const clearQueue = () => {
+    setQueue(currentTrack ? [currentTrack] : []);
+    setCurrentIndex(0);
+  };
 
   const value = {
     // Theme & Layout
@@ -329,6 +340,8 @@ const playOnlineSong = (song) => {
     isPlaying,
     queue,
     progress,
+    currentQueue: queue,
+    currentIndex,
 
     // Playback Controls
     playSong,
@@ -340,6 +353,8 @@ const playOnlineSong = (song) => {
     skipToPrevious,
     seekTo,
     playShuffled,
+    playSongFromQueue,
+    clearQueue,
 
     // Player Modes
     shuffleMode,
