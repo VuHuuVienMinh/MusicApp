@@ -235,26 +235,25 @@ const SongsScreen = () => {
         },
       );
     } else {
-      // Dùng Alert trên Android nhưng chia nhỏ chức năng
-      Alert.alert(
-        song.title,
-        'Choose an action',
-        options.slice(0, 3).concat([
-          {
-            text: 'More...',
-            onPress: () => {
-              Alert.alert(song.title, 'More options', [
-                {
-                  text: 'Delete',
-                  onPress: () => handleDeleteSong(song),
-                  style: 'destructive',
-                },
-                { text: 'Cancel', style: 'cancel' },
-              ]);
-            },
+      // Android Alert chi hien toi da 3 nut -> chia 2 cap
+      Alert.alert(song.title, 'Choose an action', [
+        { text: 'Add to Playlist', onPress: () => handleAddToPlaylist(song) },
+        { text: 'Add to Genre', onPress: () => handleAddToGenre(song) },
+        {
+          text: 'More...',
+          onPress: () => {
+            Alert.alert(song.title, 'More options', [
+              { text: 'Edit Song Info', onPress: () => handleEditSongInfo(song) },
+              {
+                text: 'Delete',
+                onPress: () => handleDeleteSong(song),
+                style: 'destructive',
+              },
+              { text: 'Cancel', style: 'cancel' },
+            ]);
           },
-        ]),
-      );
+        },
+      ]);
     }
   };
   // ============ NEW HANDLERS WITH MODALS ============
@@ -446,7 +445,7 @@ const SongsScreen = () => {
               onLongPress={() => handleLongPress(item)}
             />
           )}
-          ListHeaderComponent={renderHeader}
+          ListHeaderComponent={renderHeader()}
           contentContainerStyle={[
             styles.listContent,
             layout === 'grid' && styles.gridContent,

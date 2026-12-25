@@ -173,7 +173,7 @@ const QueueScreen = ({ visible, onClose }) => {
           data={queue}
           keyExtractor={(item, index) => `${item.id}-${index}`}
           renderItem={renderSongItem}
-          ListHeaderComponent={renderHeader}
+          ListHeaderComponent={renderHeader()}
           ListEmptyComponent={renderEmptyState}
           contentContainerStyle={[
             styles.listContent,

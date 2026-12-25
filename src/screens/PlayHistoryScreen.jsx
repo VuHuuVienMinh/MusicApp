@@ -103,7 +103,7 @@ const PlayHistoryScreen = () => {
         <FlatList
           data={history}
           keyExtractor={(item, index) => `${item.id}-${index}`}
-          ListHeaderComponent={renderHeader}
+          ListHeaderComponent={renderHeader()}
           renderItem={({ item }) => (
             <SongItem
               song={item}
