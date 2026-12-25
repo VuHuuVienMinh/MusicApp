@@ -144,6 +144,3 @@ adb devices
   syncAllSongsWithArtists();
   ```
 
----
-
----
